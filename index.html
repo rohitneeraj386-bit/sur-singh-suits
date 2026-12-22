@@ -1,1 +1,453 @@
 
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sur Singh Suits | Punjabi Fashion</title>
+<meta name="description" content="Shop beautiful Punjabi unstitched ladies suits from Sur Singh, Punjab.">
+<style>
+:root{
+ --pink:#a52c57;--dark:#291a20;--cream:#fff9f5;
+ --gold:#c79b55;--muted:#806e73;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:var(--cream);color:var(--dark);
+}
+header{
+ background:#fff;position:sticky;top:0;z-index:10;
+ box-shadow:0 2px 12px #00000010;
+}
+.top{
+ max-width:1150px;margin:auto;padding:15px 20px;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;
+}
+.logo{font-size:23px;font-weight:900;color:var(--pink)}
+.logo small{display:block;font-size:10px;letter-spacing:3px;color:var(--gold)}
+.cart-btn,.main-btn{
+ background:var(--pink);color:white;border:0;
+ border-radius:25px;padding:12px 18px;
+ font-weight:bold;cursor:pointer;
+}
+.hero{
+ padding:65px 20px;text-align:center;
+ background:linear-gradient(130deg,#f4dce3,#fff3e8);
+}
+.hero h1{font-size:42px;margin:10px 0;color:#762443}
+.hero p{color:#72555f;font-size:16px}
+.hero button{margin-top:15px}
+.section{
+ max-width:1150px;margin:35px auto;padding:0 18px;
+}
+.heading{text-align:center;margin-bottom:25px}
+.heading h2{font-size:29px;margin-bottom:7px}
+.heading p{color:var(--muted)}
+.controls{
+ display:flex;gap:10px;flex-wrap:wrap;
+ justify-content:center;margin:20px 0;
+}
+.controls input,.controls select{
+ padding:12px;border:1px solid #e4cbd4;
+ border-radius:12px;background:white;font-size:15px;
+}
+.products{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.card{
+ background:white;border-radius:17px;overflow:hidden;
+ box-shadow:0 5px 20px #0000000b;
+}
+.card img{
+ width:100%;height:235px;object-fit:cover;
+ background:#f1dfe5;
+}
+.card-info{padding:15px}
+.card h3{margin:0 0 8px;font-size:17px}
+.price{font-size:20px;font-weight:bold;color:var(--pink)}
+.old{font-size:13px;color:#999;text-decoration:line-through;margin-left:6px}
+.card p{color:var(--muted);font-size:13px}
+.card button{width:100%;margin-top:8px}
+.about{
+ background:#fff;padding:28px;border-radius:18px;
+ text-align:center;line-height:1.7;
+}
+.footer{
+ background:#291a20;color:white;text-align:center;
+ padding:30px 15px;margin-top:45px;
+}
+.footer p{color:#e9d8df;font-size:13px}
+.overlay{
+ display:none;position:fixed;inset:0;background:#0009;
+ z-index:30;align-items:center;justify-content:center;
+ padding:12px;
+}
+.modal{
+ background:white;width:100%;max-width:480px;
+ max-height:90vh;overflow:auto;border-radius:18px;padding:20px;
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center}
+.close{border:0;background:#f4e9ed;border-radius:50%;padding:9px;cursor:pointer}
+.field{margin:12px 0}
+.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
+.field input,.field textarea,.field select{
+ width:100%;padding:12px;border:1px solid #ddcbd1;
+ border-radius:10px;font-size:15px;
+}
+.field textarea{min-height:75px;resize:vertical}
+.cart-row{
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #eee;
+ padding:12px 0;gap:10px;
+}
+.qty button{
+ border:0;background:#f5e4ea;padding:6px 10px;
+ border-radius:7px;cursor:pointer;
+}
+.total{font-size:21px;font-weight:bold;text-align:right;margin:18px 0}
+.empty{text-align:center;color:var(--muted);padding:20px}
+.note{font-size:12px;color:#806e73;line-height:1.5}
+@media(max-width:700px){
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .card img{height:165px}
+ .card-info{padding:10px}
+ .card h3{font-size:14px}
+ .hero{padding:45px 15px}
+ .hero h1{font-size:31px}
+ .top{padding:12px}
+}
+@media(max-width:390px){
+ .products{grid-template-columns:1fr}
+ .card img{height:230px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="top">
+  <div class="logo">
+   SUR SINGH SUITS
+   <small>PUNJAB • INDIA</small>
+  </div>
+  <button class="cart-btn" onclick="openCart()">
+   🛍️ Cart (<span id="cartCount">0</span>)
+  </button>
+ </div>
+</header>
+
+<section class="hero">
+ <p>WELCOME TO OUR COLLECTION</p>
+ <h1>ਪੰਜਾਬੀ ਸੂਟਾਂ ਦੀ ਦੁਨੀਆ</h1>
+ <p>Beautiful Punjabi Suits | Unstitched Collection</p>
+ <button class="main-btn" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
+  SHOP NOW →
+ </button>
+</section>
+
+<section class="section" id="shop">
+ <div class="heading">
+  <h2>Our Suit Collection</h2>
+  <p>Explore our latest designs</p>
+ </div>
+
+ <div class="controls">
+  <input id="search" placeholder="Search suits..." oninput="renderProducts()">
+  <select id="category" onchange="renderProducts()">
+   <option value="all">All Suits</option>
+   <option value="cotton">Cotton Suits</option>
+   <option value="printed">Printed Suits</option>
+   <option value="party">Party Wear</option>
+  </select>
+ </div>
+
+ <div class="products" id="products"></div>
+</section>
+
+<section class="section">
+ <div class="about">
+  <h2>❤️ Made with Love in Punjab</h2>
+  <p>
+   Welcome to Sur Singh Suits. Discover beautiful
+   Punjabi ladies' unstitched suits from our home in
+   Sur Singh, Tarn Taran, Punjab.
+  </p>
+  <p>Quality • Style • Trust</p>
+ </div>
+</section>
+
+<footer class="footer">
+ <h2>SUR SINGH SUITS</h2>
+ <p>Sur Singh, Bhikhiwind, Tarn Taran, Punjab</p>
+ <p>Online Shopping Across India</p>
+ <p>© 2026 Sur Singh Suits. All Rights Reserved.</p>
+</footer>
+
+<!-- CART WINDOW -->
+<div class="overlay" id="cartOverlay" onclick="outsideClose(event,'cartOverlay')">
+ <div class="modal">
+  <div class="modal-head">
+   <h2>Your Cart 🛍️</h2>
+   <button class="close" onclick="closeCart()">✕</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="total" id="cartTotal">Total: ₹0</div>
+  <button class="main-btn" style="width:100%" onclick="checkout()">
+   Continue to Order →
+  </button>
+ </div>
+</div>
+
+<!-- ORDER WINDOW -->
+<div class="overlay" id="orderOverlay" onclick="outsideClose(event,'orderOverlay')">
+ <div class="modal">
+  <div class="modal-head">
+   <h2>Delivery Details</h2>
+   <button class="close" onclick="closeOrder()">✕</button>
+  </div>
+
+  <form id="orderForm">
+   <div class="field">
+    <label>Full Name *</label>
+    <input id="customerName" required placeholder="Your name">
+   </div>
+   <div class="field">
+    <label>Mobile Number *</label>
+    <input id="customerPhone" required type="tel"
+    pattern="[0-9]{10}" maxlength="10" placeholder="10 digit number">
+   </div>
+   <div class="field">
+    <label>Full Delivery Address *</label>
+    <textarea id="customerAddress" required placeholder="House number, street, village/city"></textarea>
+   </div>
+   <div class="field">
+    <label>State *</label>
+    <input id="customerState" required placeholder="State">
+   </div>
+   <div class="field">
+    <label>PIN Code *</label>
+    <input id="customerPin" required pattern="[0-9]{6}"
+    maxlength="6" placeholder="6 digit PIN code">
+   </div>
+   <div class="field">
+    <label>Payment Preference</label>
+    <select id="payment">
+     <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+     <option value="UPI - payment confirmation needed">UPI (payment confirmation needed)</option>
+    </select>
+   </div>
+   <p class="note">
+    Order request WhatsApp पर भेजी जाएगी। UPI चुनने पर
+    भुगतान की पुष्टि अलग से करनी होगी। अभी वेबसाइट पर
+    ऑनलाइन भुगतान अपने आप नहीं होता।
+   </p>
+   <button class="main-btn" type="submit" style="width:100%">
+    Send Order on WhatsApp
+   </button>
+  </form>
+ </div>
+</div>
+
+<script>
+// IMPORTANT: Replace this with your WhatsApp number.
+// Country code 91 + 10 digit mobile number. No + sign.
+const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+
+// DEMO PRODUCTS. Change names, prices and photos before selling.
+const products = [
+ {
+  id:1,name:"Punjabi Cotton Suit",
+  category:"cotton",price:699,
+  description:"Beautiful daily wear unstitched suit",
+  image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600"
+ },
+ {
+  id:2,name:"Printed Punjabi Suit",
+  category:"printed",price:799,
+  description:"Elegant printed suit collection",
+  image:"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600"
+ },
+ {
+  id:3,name:"Party Wear Suit",
+  category:"party",price:1199,
+  description:"Special occasion suit material",
+  image:"https://images.unsplash.com/photo-1583391733956-6c78276477e0?w=600"
+ },
+ {
+  id:4,name:"Classic Cotton Suit",
+  category:"cotton",price:649,
+  description:"Comfortable cotton collection",
+  image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600"
+ },
+ {
+  id:5,name:"Floral Printed Suit",
+  category:"printed",price:899,
+  description:"Fresh floral design",
+  image:"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600"
+ },
+ {
+  id:6,name:"Premium Party Suit",
+  category:"party",price:1499,
+  description:"Premium festive collection",
+  image:"https://images.unsplash.com/photo-1583391733956-6c78276477e0?w=600"
+ }
+];
+
+let cart=[];
+
+function money(value){
+ return "₹"+value.toLocaleString("en-IN");
+}
+
+function renderProducts(){
+ const search=document.getElementById("search").value.toLowerCase();
+ const category=document.getElementById("category").value;
+ const list=products.filter(p=>
+  p.name.toLowerCase().includes(search) &&
+  (category==="all" || p.category===category)
+ );
+ const box=document.getElementById("products");
+
+ if(!list.length){
+  box.innerHTML='<p class="empty">No suits found.</p>';
+  return;
+ }
+
+ box.innerHTML=list.map(p=>`
+  <div class="card">
+   <img src="${p.image}" alt="${p.name}"
+    onerror="this.style.display='none'">
+   <div class="card-info">
+    <h3>${p.name}</h3>
+    <div class="price">${money(p.price)}</div>
+    <p>${p.description}</p>
+    <button class="main-btn" onclick="addToCart(${p.id})">
+     Add to Cart +
+    </button>
+   </div>
+  </div>
+ `).join("");
+}
+
+function addToCart(id){
+ const product=products.find(p=>p.id===id);
+ const found=cart.find(p=>p.id===id);
+ if(found) found.qty++;
+ else cart.push({...product,qty:1});
+ updateCart();
+ alert("Suit added to your cart!");
+}
+
+function updateCart(){
+ const count=cart.reduce((sum,p)=>sum+p.qty,0);
+ document.getElementById("cartCount").textContent=count;
+ const box=document.getElementById("cartItems");
+
+ if(!cart.length){
+  box.innerHTML='<div class="empty">Your cart is empty.</div>';
+ }else{
+  box.innerHTML=cart.map(p=>`
+   <div class="cart-row">
+    <div>
+     <b>${p.name}</b><br>
+     <small>${money(p.price)} each</small>
+    </div>
+    <div class="qty">
+     <button onclick="changeQty(${p.id},-1)">−</button>
+     ${p.qty}
+     <button onclick="changeQty(${p.id},1)">+</button>
+    </div>
+   </div>
+  `).join("");
+ }
+
+ document.getElementById("cartTotal").textContent=
+  "Total: "+money(cart.reduce((s,p)=>s+p.price*p.qty,0));
+}
+
+function changeQty(id,amount){
+ const item=cart.find(p=>p.id===id);
+ if(!item)return;
+ item.qty+=amount;
+ if(item.qty<=0)cart=cart.filter(p=>p.id!==id);
+ updateCart();
+}
+
+function openCart(){
+ updateCart();
+ document.getElementById("cartOverlay").style.display="flex";
+}
+function closeCart(){
+ document.getElementById("cartOverlay").style.display="none";
+}
+function closeOrder(){
+ document.getElementById("orderOverlay").style.display="none";
+}
+function checkout(){
+ if(!cart.length){
+  alert("Please add a suit first.");
+  return;
+ }
+ closeCart();
+ document.getElementById("orderOverlay").style.display="flex";
+}
+function outsideClose(event,id){
+ if(event.target.id===id){
+  document.getElementById(id).style.display="none";
+ }
+}
+
+document.getElementById("orderForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ if(!cart.length){
+  alert("Your cart is empty.");
+  return;
+ }
+
+ if(!/^91[0-9]{10}$/.test(WHATSAPP_NUMBER)){
+  alert("Shop owner: Please add your correct WhatsApp number in the code first.");
+  return;
+ }
+
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
+ const state=document.getElementById("customerState").value.trim();
+ const pin=document.getElementById("customerPin").value.trim();
+ const payment=document.getElementById("payment").value;
+
+ const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
+
+ let message="*NEW ORDER - SUR SINGH SUITS*%0A";
+ message+="%0A*Customer Details*%0A";
+ message+="Name: "+encodeURIComponent(name)+"%0A";
+ message+="Customer Mobile: "+encodeURIComponent(phone)+"%0A";
+ message+="Address: "+encodeURIComponent(address)+"%0A";
+ message+="State: "+encodeURIComponent(state)+"%0A";
+ message+="PIN: "+encodeURIComponent(pin)+"%0A";
+ message+="%0A*Products*%0A";
+
+ cart.forEach(p=>{
+  message+=encodeURIComponent(p.name)+" x "+p.qty+
+  " = "+encodeURIComponent(money(p.price*p.qty))+"%0A";
+ });
+
+ message+="%0A*Total: "+encodeURIComponent(money(total))+"*%0A";
+ message+="Payment: "+encodeURIComponent(payment);
+
+ const url="https://wa.me/"+WHATSAPP_NUMBER+"?text="+message;
+ window.open(url,"_blank");
+
+ // Keep cart until the shop owner confirms the order.
+});
+
+renderProducts();
+updateCart();
+</script>
+</body>
+</html>
+
